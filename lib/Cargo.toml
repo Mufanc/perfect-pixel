@@ -1,0 +1,12 @@
+[package]
+name = "perfect-pixel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rustfft = "6.2"
+thiserror = "2"
+rand = "0.10"
+
+[dev-dependencies]
+png = "0.18"

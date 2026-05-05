@@ -1,0 +1,14 @@
+[package]
+name = "perfect-pixel-cli"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ppcli"
+path = "src/main.rs"
+
+[dependencies]
+perfect-pixel = { path = "../lib" }
+image = "0.25"
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1"
