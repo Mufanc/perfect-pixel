@@ -105,7 +105,7 @@ fn smooth_1d(v: &[f32], k: usize) -> Vec<f32> {
     if k < 3 {
         return v.to_vec();
     }
-    if k % 2 == 0 {
+    if k.is_multiple_of(2) {
         k += 1;
     }
     let sigma = k as f32 / 6.0;
@@ -121,14 +121,13 @@ fn smooth_1d(v: &[f32], k: usize) -> Vec<f32> {
     }
 
     let mut out = vec![0.0f32; v.len()];
-    for i in 0..v.len() {
+    for (i, o) in out.iter_mut().enumerate() {
         let mut s = 0.0;
-        for j in 0..k {
-            let idx = if i + j >= half { i + j - half } else { 0 };
-            let idx = idx.min(v.len() - 1);
-            s += v[idx] * ker[j];
+        for (j, &kval) in ker.iter().enumerate().take(k) {
+            let idx = (i + j).saturating_sub(half).min(v.len() - 1);
+            s += v[idx] * kval;
         }
-        out[i] = s;
+        *o = s;
     }
     out
 }

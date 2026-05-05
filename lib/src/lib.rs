@@ -115,12 +115,10 @@ pub fn fix_image<I: Image>(input: &I, options: &Options) -> Result<RgbBuffer, Er
             } else {
                 output = duplicate_first_row(output);
             }
+        } else if oh % 2 == 1 {
+            output = remove_row(output);
         } else {
-            if oh % 2 == 1 {
-                output = remove_row(output);
-            } else {
-                output = duplicate_first_col(output);
-            }
+            output = duplicate_first_col(output);
         }
     }
 

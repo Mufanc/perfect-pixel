@@ -21,10 +21,9 @@ pub fn estimate_grid_gradient(gray: &[f32], width: usize, height: usize) -> Opti
         if grad_x_sum[i] > grad_x_sum[i - 1]
             && grad_x_sum[i] > grad_x_sum[i + 1]
             && grad_x_sum[i] >= thr_x
+            && (peak_x.is_empty() || i - peak_x.last().unwrap() >= min_interval)
         {
-            if peak_x.is_empty() || i - peak_x.last().unwrap() >= min_interval {
-                peak_x.push(i);
-            }
+            peak_x.push(i);
         }
     }
 
@@ -32,10 +31,9 @@ pub fn estimate_grid_gradient(gray: &[f32], width: usize, height: usize) -> Opti
         if grad_y_sum[i] > grad_y_sum[i - 1]
             && grad_y_sum[i] > grad_y_sum[i + 1]
             && grad_y_sum[i] >= thr_y
+            && (peak_y.is_empty() || i - peak_y.last().unwrap() >= min_interval)
         {
-            if peak_y.is_empty() || i - peak_y.last().unwrap() >= min_interval {
-                peak_y.push(i);
-            }
+            peak_y.push(i);
         }
     }
 
